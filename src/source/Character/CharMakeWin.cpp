@@ -341,6 +341,8 @@ void CCharMakeWin::Show(bool bShow)
 
     if (bShow)
     {
+        UpdateDisplay();
+
         InputTextWidth = 73;
         ClearInput();
         InputEnable = true;
@@ -375,6 +377,16 @@ void CCharMakeWin::UpdateDisplay()
 #else //PBG_ADD_CHARACTERCARD
     m_aJobState[CLASS_SUMMONER].enabled = true;
 #endif //PBG_ADD_CHARACTERCARD
+
+    if (!m_aJobState[m_nSelJob].enabled)
+    {
+        m_nSelJob = CLASS_KNIGHT;
+
+        for (auto& state : m_aJobState)
+            state.checked = false;
+
+        m_aJobState[m_nSelJob].checked = true;
+    }
 
     const bool isDarkLord = (m_nSelJob == CLASS_DARK_LORD);
     m_asprBack[CMW_SPR_STAT].SetSize(0, isDarkLord ? kDarkLordStatHeight : kDefaultStatHeight, Y);
@@ -445,6 +457,9 @@ bool CCharMakeWin::Update()
 
 void CCharMakeWin::RequestCreateCharacter()
 {
+    if (!m_aJobState[m_nSelJob].enabled)
+        return;
+
     // Hand the RmlUi-owned value to the legacy buffer the validation/submit path below still reads,
     // so CheckSpecialText()/SendCreateCharacter() keep their existing contract.
     const std::wstring typedName = StringUtils::NarrowToWide(m_RmlView.GetModel().charName);

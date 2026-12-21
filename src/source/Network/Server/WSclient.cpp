@@ -809,6 +809,18 @@ void ReceiveChangePassword(const BYTE* ReceiveBuffer)
     }
 }
 
+static void ApplyCharacterCreationFlags(BYTE flags)
+{
+    g_CharCardEnable.bCharacterEnable[0] =
+        (flags & CLASS_DARK_CARD) != 0;
+    g_CharCardEnable.bCharacterEnable[1] =
+        (flags & CLASS_DARK_LORD_CARD) != 0;
+    g_CharCardEnable.bCharacterEnable[2] =
+        (flags & CLASS_SUMMONER_CARD) != 0;
+    g_CharCardEnable.bCharacterEnable[3] =
+        (flags & CLASS_RAGEFIGHTER_CARD) != 0;
+}
+
 void ReceiveCharacterListExtended(const BYTE* ReceiveBuffer)
 {
     InitGuildWar();
@@ -821,6 +833,7 @@ void ReceiveCharacterListExtended(const BYTE* ReceiveBuffer)
     SelectedHero = -1;
 
     auto Data = (LPPHEADER_DEFAULT_CHARACTER_LIST)ReceiveBuffer;
+    ApplyCharacterCreationFlags(Data->MaxClass);
 
     int Offset = sizeof(PHEADER_DEFAULT_CHARACTER_LIST);
 
@@ -892,22 +905,12 @@ CHARACTER_ENABLE g_CharCardEnable;
 void ReceiveCharacterCard_New(const BYTE* ReceiveBuffer)
 {
     auto Data = (LPPHEADER_CHARACTERCARD)ReceiveBuffer;
-    g_CharCardEnable.bCharacterEnable[0] = false;
-    g_CharCardEnable.bCharacterEnable[1] = false;
-    g_CharCardEnable.bCharacterEnable[2] = false;
+    ApplyCharacterCreationFlags(Data->CharacterCard);
 
-    if ((Data->CharacterCard & CLASS_DARK_CARD) == CLASS_DARK_CARD)
-        g_CharCardEnable.bCharacterEnable[0] = true;
-
-    if ((Data->CharacterCard & CLASS_DARK_LORD_CARD) == CLASS_DARK_LORD_CARD)
-        g_CharCardEnable.bCharacterEnable[1] = true;
-
-    if ((Data->CharacterCard & CLASS_SUMMONER_CARD) == CLASS_SUMMONER_CARD)
-        g_CharCardEnable.bCharacterEnable[2] = true;
-
-    g_ConsoleDebug->Write(MCD_NORMAL, L"[BOTH MESSAGE] CharacterCard Recv %d = %d %d %d", Data->CharacterCard,
-                          g_CharCardEnable.bCharacterEnable[0], g_CharCardEnable.bCharacterEnable[1],
-                          g_CharCardEnable.bCharacterEnable[2]);
+    g_ConsoleDebug->Write(
+        MCD_NORMAL,
+        L"[BOTH MESSAGE] CharacterCard Recv %d",
+        Data->CharacterCard);
 }
 
 void ReceiveCreateCharacter(const BYTE* ReceiveBuffer)

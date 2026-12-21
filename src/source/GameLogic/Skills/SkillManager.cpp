@@ -371,7 +371,7 @@ void CSkillManager::RebuildSkillAttributeRequirementsCache()
         }
 
         DemendConditionInfo skillRequirements;
-        skillRequirements.SkillLevel = g_SkillDatabase.Get(baseSkill).Level;
+        skillRequirements.SkillLevel = g_SkillDatabase.Get(baseSkill).Level > 0 ? 1 : 0;
         skillRequirements.SkillStrength = g_SkillDatabase.Get(baseSkill).Strength;
         skillRequirements.SkillDexterity = g_SkillDatabase.Get(baseSkill).Dexterity;
         skillRequirements.SkillVitality = 0;
