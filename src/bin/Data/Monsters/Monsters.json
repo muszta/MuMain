@@ -344,7 +344,7 @@
       "kind": "monster",
       "model": "player",
       "scale": 0.95,
-      "subType": 244,
+      "subType": 340,
       "equipment": {
         "weapons": [
           {
@@ -367,7 +367,7 @@
       "kind": "monster",
       "model": "player",
       "scale": 1.1,
-      "subType": 245,
+      "subType": 341,
       "lookLevel": 1,
       "equipment": {
         "weapons": [
@@ -388,7 +388,7 @@
       "kind": "monster",
       "model": "player",
       "scale": 1.2,
-      "subType": 246,
+      "subType": 342,
       "lookLevel": 1,
       "equipment": {
         "weapons": [
@@ -1054,7 +1054,7 @@
       "kind": "monster",
       "model": "player",
       "scale": 1.4,
-      "subType": 244,
+      "subType": 340,
       "lookLevel": 1,
       "equipment": {
         "weapons": [
@@ -1074,7 +1074,7 @@
       "kind": "monster",
       "model": "player",
       "scale": 0.8,
-      "subType": 244,
+      "subType": 340,
       "equipment": {
         "weapons": [
           {
@@ -3064,7 +3064,7 @@
       "kind": "npc",
       "model": "player",
       "scale": 1,
-      "subType": 245,
+      "subType": 341,
       "lookLevel": 8,
       "numbers": [
         {"number": 236, "maps": [0]}
